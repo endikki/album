@@ -3,248 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Айла | Наша история</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1a0b2e 0%, #050505 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
 
-    <title>Наш альбом </title>
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+        h1 { font-size: 40px; margin-bottom: 20px; background: linear-gradient(to right, #ff70a6, #b041ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p { font-size: 18px; line-height: 1.5; color: #e0e0e0; margin-bottom: 30px; }
+        .highlight { color: #ff70a6; font-weight: bold; }
 
-    <link rel="stylesheet" href="style.css">
+        .counter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
+        .box { background: rgba(255, 255, 255, 0.08); padding: 15px; border-radius: 12px; }
+        .number { font-size: 24px; font-weight: bold; color: #ff70a6; }
+        .label { font-size: 10px; text-transform: uppercase; margin-top: 5px; color: #aaa; }
+        .seconds-box { grid-column: span 3; }
+
+        /* Анимация сердечек */
+        .heart { position: absolute; color: #ff70a6; font-size: 20px; animation: float 5s linear infinite; opacity: 0.7; }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); } 100% { transform: translateY(-10vh) scale(1); } }
+    </style>
 </head>
-
 <body>
 
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
-
-    <header class="header">
-        <div class="logo">♡ our memories</div>
-
-        <button class="add-top" id="openModal">
-            <span>＋</span>
-            Добавить воспоминание
-        </button>
-    </header>
-
-
-    <main>
-
-        <section class="intro">
-            <p class="small-title">A DIGITAL PHOTO ALBUM</p>
-
-            <h1>
-                Моменты,<br>
-                которые хочется<br>
-                <span>сохранить.</span>
-            </h1>
-
-            <p class="intro-text">
-                Здесь можно собирать фотографии, воспоминания
-                и истории. Добавляй свои моменты и листай их
-                в любое время.
-            </p>
-        </section>
-
-
-        <section class="album">
-
-            <div class="album-top">
-                <div>
-                    <span class="album-label">MEMORIES</span>
-                    <h2>Наши фотографии</h2>
-                </div>
-
-                <div class="counter" id="counter">
-                    01 / 01
-                </div>
-            </div>
-
-
-            <div class="photo-area">
-
-                <button class="arrow left" id="prevBtn">
-                    ←
-                </button>
-
-                <div class="memory-card" id="memoryCard">
-
-                    <div class="image-container">
-                        <img
-                            id="memoryImage"
-                            src=""
-                            alt="Фотография"
-                        >
-
-                        <div class="image-placeholder" id="placeholder">
-                            <div class="placeholder-icon">♡</div>
-                            <p>Пока здесь нет фотографий</p>
-                            <button id="placeholderButton">
-                                Добавить первую
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="memory-info">
-
-                        <p class="memory-number" id="memoryNumber">
-                            MEMORY 01
-                        </p>
-
-                        <h3 id="memoryTitle">
-                            Добро пожаловать 💜
-                        </h3>
-
-                        <p id="memoryText">
-                            Здесь появятся ваши фотографии и воспоминания.
-                            Нажми «Добавить воспоминание», чтобы создать
-                            первую страницу своего альбома.
-                        </p>
-
-                        <div class="memory-date" id="memoryDate"></div>
-
-                    </div>
-
-                </div>
-
-                <button class="arrow right" id="nextBtn">
-                    →
-                </button>
-
-            </div>
-
-
-            <div class="swipe-hint">
-                <span>←</span>
-                Свайпай или используй стрелки
-                <span>→</span>
-            </div>
-
-        </section>
-
-
-        <section class="bottom-section">
-
-            <div class="quote">
-                <span>“</span>
-                Some moments deserve<br>
-                to stay forever.
-            </div>
-
-            <button class="big-add" id="openModal2">
-                <span>＋</span>
-                Добавить своё воспоминание
-            </button>
-
-        </section>
-
-    </main>
-
-
-    <!-- MODAL -->
-
-    <div class="modal-overlay" id="modal">
-
-        <div class="modal">
-
-            <button class="close-modal" id="closeModal">
-                ×
-            </button>
-
-            <p class="modal-label">NEW MEMORY</p>
-
-            <h2>
-                Добавить<br>
-                <span>воспоминание</span>
-            </h2>
-
-            <form id="memoryForm">
-
-                <label>
-                    Фотография
-
-                    <div class="upload-box" id="uploadBox">
-
-                        <input
-                            type="file"
-                            id="photoInput"
-                            accept="image/*"
-                            required
-                        >
-
-                        <div class="upload-content">
-
-                            <div class="upload-icon">
-                                ↑
-                            </div>
-
-                            <strong>
-                                Нажми, чтобы выбрать фотографию
-                            </strong>
-
-                            <small>
-                                JPG, PNG, WEBP — до 6 MB
-                            </small>
-
-                        </div>
-
-                    </div>
-                </label>
-
-
-                <label>
-                    Заголовок
-
-                    <input
-                        type="text"
-                        id="titleInput"
-                        placeholder="Например: Наш первый день"
-                        maxlength="100"
-                        required
-                    >
-                </label>
-
-
-                <label>
-                    Воспоминание
-
-                    <textarea
-                        id="textInput"
-                        placeholder="Напиши здесь всё, что хочется сохранить. Можно писать большой текст..."
-                        rows="7"
-                        maxlength="5000"
-                        required
-                    ></textarea>
-
-                    <div class="characters">
-                        Можно написать до 5000 символов
-                    </div>
-                </label>
-
-
-                <button
-                    class="save-button"
-                    type="submit"
-                    id="saveButton"
-                >
-                    <span>♡</span>
-                    Сохранить воспоминание
-                </button>
-
-                <p class="status" id="status"></p>
-
-            </form>
-
+    <div class="container">
+        <h1>Айла</h1>
+        <p>Ты знаешь, как я по тебе скучаю.<br> <span class="highlight">И конечно же безумно люблю</span></p>
+
+        <div class="counter">
+            <div class="box"><div id="days" class="number">0</div><div class="label">дней</div></div>
+            <div class="box"><div id="hours" class="number">0</div><div class="label">часов</div></div>
+            <div class="box"><div id="minutes" class="number">0</div><div class="label">минут</div></div>
+            <div class="box seconds-box"><div id="seconds" class="number">0</div><div class="label">секунд</div></div>
         </div>
 
+        <p>И каждый истеченный день подтверждает что я люблю тебя каждый раз все больше и больше</p>
     </div>
 
+    <script>
+        function updateTimer() {
+            const start = new Date("2026-01-20T00:00:00");
+            const now = new Date();
+            const diff = now - start;
 
-    <!-- SUPABASE -->
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
 
-    <script src="script.js"></script>
-
+        // Спавн сердечек
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.innerHTML = "❤";
+            heart.className = "heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 800);
+    </script>
 </body>
 </html>
