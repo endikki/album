@@ -3,183 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Блокнот Воспоминаний </title>
-    <!-- Библиотека для листания страниц -->
-    <script src="https://cdn.jsdelivr.net/npm/page-flip@0.7.8/dist/js/page-flip.browser.js"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Montserrat:wght@400;500&display=swap');
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    <title>Наш альбом 💜</title>
 
-        body {
-            background: radial-gradient(circle, #2d124d 0%, #0f0518 100%);
-            font-family: 'Montserrat', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            color: #fff;
-            overflow: hidden;
-            padding: 10px;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        /* Кнопка загрузки */
-        .upload-btn {
-            position: fixed;
-            top: 15px;
-            z-index: 100;
-            background: linear-gradient(135deg, #8e2de2, #4a00e0);
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-size: 13px;
-            font-weight: 500;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-            cursor: pointer;
-        }
-
-        #file-input { display: none; }
-
-        /* Контейнер для книги */
-        .book-container {
-            width: 100%;
-            height: 85vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        #book {
-            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
-        }
-
-        /* Стиль страниц */
-        .page {
-            background-color: #fcf8ff;
-            border: 1px solid #e2d5e6;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-        }
-
-        .page-cover {
-            background: linear-gradient(135deg, #4a154b, #6b2d5c);
-            color: #f3e8ee;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        .cover-title {
-            font-family: 'Caveat', cursive;
-            font-size: 40px;
-            margin-bottom: 10px;
-            color: #e0c3fc;
-        }
-
-        .page-photo {
-            width: 100%;
-            max-height: 250px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            margin-bottom: 15px;
-        }
-
-        .page-text {
-            color: #2c1830;
-            font-size: 14px;
-            line-height: 1.6;
-            white-space: pre-wrap;
-            flex-grow: 1;
-        }
-
-        .page-footer {
-            margin-top: 10px;
-            text-align: right;
-            font-size: 11px;
-            color: #8a6d91;
-            border-top: 1px dashed #d1b8d8;
-            padding-top: 5px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <label for="file-input" class="upload-btn">➕ Добавить фото и текст</label>
-    <input type="file" id="file-input" accept="image/*">
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
 
-    <div class="book-container">
-        <div id="book">
-            <!-- Обложка -->
-            <div class="page page-cover">
-                <div class="cover-title">Наши воспоминания 💜</div>
-                <p style="font-size: 13px; opacity: 0.8;">Листай за уголок страницы ✨</p>
+    <header class="header">
+        <div class="logo">♡ our memories</div>
+
+        <button class="add-top" id="openModal">
+            <span>＋</span>
+            Добавить воспоминание
+        </button>
+    </header>
+
+
+    <main>
+
+        <section class="intro">
+            <p class="small-title">A DIGITAL PHOTO ALBUM</p>
+
+            <h1>
+                Моменты,<br>
+                которые хочется<br>
+                <span>сохранить.</span>
+            </h1>
+
+            <p class="intro-text">
+                Здесь можно собирать фотографии, воспоминания
+                и истории. Добавляй свои моменты и листай их
+                в любое время.
+            </p>
+        </section>
+
+
+        <section class="album">
+
+            <div class="album-top">
+                <div>
+                    <span class="album-label">MEMORIES</span>
+                    <h2>Наши фотографии</h2>
+                </div>
+
+                <div class="counter" id="counter">
+                    01 / 01
+                </div>
             </div>
 
-            <!-- Первое фото -->
-            <div class="page">
-                <img class="page-photo" src="https://picsum.photos/400/300" alt="Фото">
-                <div class="page-text">Нажми на кнопку вверху, чтобы добавить своё фото и написать длинную историю!</div>
-                <div class="page-footer">Страница 1</div>
+
+            <div class="photo-area">
+
+                <button class="arrow left" id="prevBtn">
+                    ←
+                </button>
+
+                <div class="memory-card" id="memoryCard">
+
+                    <div class="image-container">
+                        <img
+                            id="memoryImage"
+                            src=""
+                            alt="Фотография"
+                        >
+
+                        <div class="image-placeholder" id="placeholder">
+                            <div class="placeholder-icon">♡</div>
+                            <p>Пока здесь нет фотографий</p>
+                            <button id="placeholderButton">
+                                Добавить первую
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="memory-info">
+
+                        <p class="memory-number" id="memoryNumber">
+                            MEMORY 01
+                        </p>
+
+                        <h3 id="memoryTitle">
+                            Добро пожаловать 💜
+                        </h3>
+
+                        <p id="memoryText">
+                            Здесь появятся ваши фотографии и воспоминания.
+                            Нажми «Добавить воспоминание», чтобы создать
+                            первую страницу своего альбома.
+                        </p>
+
+                        <div class="memory-date" id="memoryDate"></div>
+
+                    </div>
+
+                </div>
+
+                <button class="arrow right" id="nextBtn">
+                    →
+                </button>
+
             </div>
+
+
+            <div class="swipe-hint">
+                <span>←</span>
+                Свайпай или используй стрелки
+                <span>→</span>
+            </div>
+
+        </section>
+
+
+        <section class="bottom-section">
+
+            <div class="quote">
+                <span>“</span>
+                Some moments deserve<br>
+                to stay forever.
+            </div>
+
+            <button class="big-add" id="openModal2">
+                <span>＋</span>
+                Добавить своё воспоминание
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL -->
+
+    <div class="modal-overlay" id="modal">
+
+        <div class="modal">
+
+            <button class="close-modal" id="closeModal">
+                ×
+            </button>
+
+            <p class="modal-label">NEW MEMORY</p>
+
+            <h2>
+                Добавить<br>
+                <span>воспоминание</span>
+            </h2>
+
+            <form id="memoryForm">
+
+                <label>
+                    Фотография
+
+                    <div class="upload-box" id="uploadBox">
+
+                        <input
+                            type="file"
+                            id="photoInput"
+                            accept="image/*"
+                            required
+                        >
+
+                        <div class="upload-content">
+
+                            <div class="upload-icon">
+                                ↑
+                            </div>
+
+                            <strong>
+                                Нажми, чтобы выбрать фотографию
+                            </strong>
+
+                            <small>
+                                JPG, PNG, WEBP — до 6 MB
+                            </small>
+
+                        </div>
+
+                    </div>
+                </label>
+
+
+                <label>
+                    Заголовок
+
+                    <input
+                        type="text"
+                        id="titleInput"
+                        placeholder="Например: Наш первый день"
+                        maxlength="100"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Воспоминание
+
+                    <textarea
+                        id="textInput"
+                        placeholder="Напиши здесь всё, что хочется сохранить. Можно писать большой текст..."
+                        rows="7"
+                        maxlength="5000"
+                        required
+                    ></textarea>
+
+                    <div class="characters">
+                        Можно написать до 5000 символов
+                    </div>
+                </label>
+
+
+                <button
+                    class="save-button"
+                    type="submit"
+                    id="saveButton"
+                >
+                    <span>♡</span>
+                    Сохранить воспоминание
+                </button>
+
+                <p class="status" id="status"></p>
+
+            </form>
+
         </div>
+
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const pageFlip = new St.PageFlip(
-                document.getElementById('book'),
-                {
-                    width: 330,
-                    height: 520,
-                    size: "fixed",
-                    minWidth: 280,
-                    maxWidth: 420,
-                    minHeight: 400,
-                    maxHeight: 650,
-                    maxShadowOpacity: 0.5,
-                    showCover: true,
-                    mobileScrollSupport: false
-                }
-            );
 
-            pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+    <!-- SUPABASE -->
 
-            document.getElementById('file-input').addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-                const text = prompt("Напиши историю или описание к этой фотографии:");
-                if (text === null) return;
+    <script src="script.js"></script>
 
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    const newPage = document.createElement('div');
-                    newPage.className = 'page';
-                    
-                    const totalPages = document.querySelectorAll('.page').length;
-
-                    newPage.innerHTML = `
-                        <img class="page-photo" src="${event.target.result}">
-                        <div class="page-text">${text}</div>
-                        <div class="page-footer">Страница ${totalPages}</div>
-                    `;
-
-                    document.getElementById('book').appendChild(newPage);
-                    pageFlip.updateFromHtml(document.querySelectorAll('.page'));
-                    pageFlip.flipNext();
-                };
-                reader.readAsDataURL(file);
-            });
-        });
-    </script>
 </body>
 </html>
